@@ -86,12 +86,12 @@ const HOSPITAL_VIDEOS = [
   },
   {
     id: 'vid-trauma-care',
-    videoId: '9Mjd8YF_pQ8',
-    watchUrl: 'https://youtu.be/9Mjd8YF_pQ8?si=fZq4MEgwgYQLvngj',
-    embedUrl: 'https://www.youtube.com/embed/9Mjd8YF_pQ8?start=42&rel=0',
-    titleEn: 'Most Advanced Trauma Centre',
-    titleHi: '24/7 ट्रॉमा और क्रिटिकल केयर यूनिट',
-    subtitleEn: 'Round-the-clock emergency stabilization, surgical backup & ambulance support.',
+    videoId: 'Lbbl1NCdxdE',
+    watchUrl: 'https://youtu.be/Lbbl1NCdxdE?si=SjHhFp_AquRkAvfv',
+    embedUrl: 'https://www.youtube.com/embed/Lbbl1NCdxdE?rel=0',
+    titleEn: 'Earbuds & Headphone Hearing Care',
+    titleHi: 'एयरपॉड्स या हेडफ़ोन का ज्यादा इस्तेमाल आपके कानों को खराब कर सकता है',
+    subtitleEn: 'Long hours of earbuds/headphones can affect hearing; ENT consultation available at LNM Hospital.',
   },
 ];
 
