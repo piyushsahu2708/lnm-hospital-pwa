@@ -27,6 +27,8 @@ import {
   Ticket,
   Ambulance,
   Navigation,
+  PlayCircle,
+  ExternalLink,
 } from 'lucide-react';
 import {
   HOSPITAL_INFO,
@@ -61,6 +63,50 @@ const AMBULANCE_DESK = {
   phone: '9755121224',
   whatsapp: '919755121224',
   unitLabel: 'ALS / BLS 24x7 Emergency Ambulance',
+};
+
+const HOSPITAL_VIDEOS = [
+  {
+    id: 'vid-cardiac-trauma',
+    videoId: 'RbbbQ-3k-4Q',
+    watchUrl: 'https://youtu.be/RbbbQ-3k-4Q?si=8THZYmjBudeRpieX',
+    embedUrl: 'https://www.youtube.com/embed/RbbbQ-3k-4Q?rel=0',
+    titleEn: 'Heart Attack Doesn’t Give Time',
+    titleHi: 'हार्ट अटैक या ब्रेन स्ट्रोक — त्वरित आपातकालीन देखभाल',
+    subtitleEn: 'Cath Lab, 64-Slice CT, ICU & rapid cardiac/neuro response at LNM Hospital.',
+  },
+  {
+    id: 'vid-mother-child',
+    videoId: '9Mjd8YF_pQ8',
+    watchUrl: 'https://youtu.be/9Mjd8YF_pQ8?si=zvlawQlGogZlHsPh',
+    embedUrl: 'https://www.youtube.com/embed/9Mjd8YF_pQ8?rel=0',
+    titleEn: 'Safe Motherhood Safe Baby',
+    titleHi: 'सुरक्षित मातृत्व और नवजात शिशु देखभाल',
+    subtitleEn: 'Normal & Caesarean delivery care with experienced gynecologists & Level 3 NICU.',
+  },
+  {
+    id: 'vid-trauma-care',
+    videoId: '9Mjd8YF_pQ8',
+    watchUrl: 'https://youtu.be/9Mjd8YF_pQ8?si=fZq4MEgwgYQLvngj',
+    embedUrl: 'https://www.youtube.com/embed/9Mjd8YF_pQ8?start=42&rel=0',
+    titleEn: 'Most Advanced Trauma Centre',
+    titleHi: '24/7 ट्रॉमा और क्रिटिकल केयर यूनिट',
+    subtitleEn: 'Round-the-clock emergency stabilization, surgical backup & ambulance support.',
+  },
+];
+
+const LOCATION_DATA = {
+  addressLines: [
+    'Narsinghpur Chhindwara Road',
+    'Near NH-44',
+    'Narsinghpur, MP - 487110',
+  ],
+  phoneDisplay: 'Call - 91-62620 33222',
+  websiteDisplay: 'Website - www.lnmhospital.com',
+  googleMapsSearchUrl:
+    'https://www.google.com/maps/search/?api=1&query=Laxmi+Narayan+Memorial+Hospital+Narsinghpur+MP+487110',
+  googleMapsEmbedUrl:
+    'https://maps.google.com/maps?q=Narsinghpur%2C%20Madhya%20Pradesh%20487110&t=&z=12&ie=UTF8&iwloc=&output=embed',
 };
 
 function daysBetween(dateStrA, dateStrB) {
@@ -104,6 +150,7 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeDeptModal, setActiveDeptModal] = useState(null);
   const [tourModalOpen, setTourModalOpen] = useState(false);
+  const [activeVideoModal, setActiveVideoModal] = useState(null);
 
   // Staff Session
   const [loggedStaff, setLoggedStaff] = useState(null);
@@ -1308,6 +1355,158 @@ export default function App() {
               ))}
             </div>
           </section>
+
+          {/* Video Gallery Section */}
+          <section id="videos" className="bg-white border-t border-slate-200 py-12">
+            <div className="max-w-7xl mx-auto px-4">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+                <div>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-[#0b2b4c]">
+                    {lang === 'en' ? 'Video Gallery' : 'वीडियो गैलरी'}
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                    {lang === 'en'
+                      ? 'Emergency cardiac & neuro care, safe maternity & NICU, and 24/7 trauma services.'
+                      : 'हार्ट/ब्रेन आपातकाल, सुरक्षित मातृत्व व NICU और 24/7 ट्रॉमा सेवाओं की जानकारी।'}
+                  </p>
+                </div>
+                <a
+                  href="https://www.youtube.com/@lnmhospital"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0b2b4c] hover:text-teal-700 whitespace-nowrap"
+                >
+                  <span>More Videos</span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                {HOSPITAL_VIDEOS.map((vid) => (
+                  <div
+                    key={vid.id}
+                    className="group bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-teal-500 hover:shadow-md transition-all duration-300"
+                  >
+                    <div>
+                      <div className="relative aspect-video bg-slate-900 overflow-hidden">
+                        <iframe
+                          src={vid.embedUrl}
+                          title={vid.titleEn}
+                          className="w-full h-full"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                          referrerPolicy="strict-origin-when-cross-origin"
+                          allowFullScreen
+                        />
+                      </div>
+
+                      <div className="p-4">
+                        <h3 className="font-bold text-base text-[#0b2b4c]">
+                          {lang === 'en' ? vid.titleEn : vid.titleHi}
+                        </h3>
+                        <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                          {vid.subtitleEn}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="px-4 pb-4 flex items-center justify-between gap-2 text-xs">
+                      <button
+                        onClick={() => setActiveVideoModal(vid)}
+                        className="inline-flex items-center gap-1.5 bg-[#0b2b4c] hover:bg-teal-700 text-white font-semibold px-3 py-1.5 rounded-lg cursor-pointer"
+                      >
+                        <PlayCircle className="w-3.5 h-3.5" />
+                        Theater View
+                      </button>
+                      <a
+                        href={vid.watchUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-teal-700 font-semibold hover:underline"
+                      >
+                        YouTube
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Location Map Section Just Above Footer */}
+          <section id="location-map" className="bg-slate-100 border-t border-slate-200 py-10">
+            <div className="max-w-7xl mx-auto px-4">
+              <div className="text-center mb-6">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0b2b4c]">
+                  Location Map
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                  {HOSPITAL_INFO.fullNameEn} • {HOSPITAL_INFO.addressEn}
+                </p>
+              </div>
+
+              <div className="rounded-2xl overflow-hidden border border-slate-300 bg-white shadow-sm grid grid-cols-1 lg:grid-cols-12">
+                {/* Left Hospital Photo & Address Card */}
+                <div className="lg:col-span-5 bg-[#0b2b4c] text-white flex flex-col justify-between">
+                  <img
+                    src={HOSPITAL_IMG_SRC}
+                    alt="Laxmi Narayan Memorial Hospital Entrance"
+                    className="w-full h-48 sm:h-52 object-cover"
+                  />
+
+                  <div className="p-6 space-y-4">
+                    <div className="bg-white rounded-xl px-3 py-2 inline-flex items-center gap-2">
+                      <img
+                        src={LOGO_SRC}
+                        alt="LNM Hospital Logo"
+                        className="h-9 w-auto object-contain"
+                      />
+                    </div>
+
+                    <div className="space-y-1 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                      {LOCATION_DATA.addressLines.map((line) => (
+                        <div key={line}>{line}</div>
+                      ))}
+                      <div className="pt-1 font-semibold text-teal-200">
+                        {LOCATION_DATA.phoneDisplay}
+                      </div>
+                      <div className="text-teal-300">{LOCATION_DATA.websiteDisplay}</div>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      <a
+                        href={LOCATION_DATA.googleMapsSearchUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 bg-teal-400 hover:bg-teal-300 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-lg transition"
+                      >
+                        <MapPin className="w-3.5 h-3.5" />
+                        Open in Google Maps
+                      </a>
+                      <a
+                        href={`tel:${AMBULANCE_DESK.phone}`}
+                        className="inline-flex items-center gap-1.5 bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-3.5 py-2 rounded-lg transition"
+                      >
+                        <Phone className="w-3.5 h-3.5" />
+                        Ambulance: {AMBULANCE_DESK.phone}
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right Embedded Interactive Map */}
+                <div className="lg:col-span-7 min-h-[340px] sm:min-h-[420px] bg-slate-200 relative">
+                  <iframe
+                    title="Laxmi Narayan Memorial Hospital Location Map"
+                    src={LOCATION_DATA.googleMapsEmbedUrl}
+                    className="w-full h-full min-h-[340px] sm:min-h-[420px] border-0"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
         </>
       )}
 
@@ -2240,6 +2439,33 @@ export default function App() {
           {t.bookOpdShort}
         </button>
       </div>
+
+      {/* Video Theater Modal */}
+      {activeVideoModal && (
+        <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+          <div className="bg-slate-950 text-white border border-white/15 rounded-2xl max-w-2xl w-full p-5 relative space-y-3 animate-fade-up">
+            <button
+              onClick={() => setActiveVideoModal(null)}
+              className="absolute top-4 right-4 text-slate-300 hover:text-white cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <h3 className="text-lg font-bold pr-8">{activeVideoModal.titleEn}</h3>
+            <div className="aspect-video rounded-xl overflow-hidden bg-black">
+              <iframe
+                src={activeVideoModal.embedUrl}
+                title={activeVideoModal.titleEn}
+                className="w-full h-full"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
+            <p className="text-xs text-slate-300">{activeVideoModal.subtitleEn}</p>
+          </div>
+        </div>
+      )}
 
       {/* Ambulance Pickup Request Modal */}
       {ambulanceModalOpen && (
