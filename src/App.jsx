@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import StethoscopeBurstTransition from './components/StethoscopeBurstTransition';
 import {
   Phone,
   MessageCircle,
@@ -143,6 +144,7 @@ function DoctorAvatar({ doc }) {
 }
 
 export default function App() {
+  const [showIntroBurst, setShowIntroBurst] = useState(true);
   const [lang, setLang] = useState('en');
   // 'portal' | 'reception' | 'doctor' | 'ipd' | 'diagnostics' | 'billing' | 'patient'
   const [activeTab, setActiveTab] = useState('portal');
@@ -728,6 +730,11 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 pb-20 md:pb-10 print:bg-white print:pb-0">
+      <StethoscopeBurstTransition
+        active={showIntroBurst}
+        onComplete={() => setShowIntroBurst(false)}
+      />
+
       {/* Sticky Header & HMS Navigation */}
       <header className="sticky top-0 z-40 bg-[#0b2b4c] text-white shadow-md print:hidden">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
@@ -1366,8 +1373,8 @@ export default function App() {
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-600 mt-1">
                     {lang === 'en'
-                      ? 'Emergency cardiac & neuro care, safe maternity & NICU, and 24/7 trauma services.'
-                      : 'हार्ट/ब्रेन आपातकाल, सुरक्षित मातृत्व व NICU और 24/7 ट्रॉमा सेवाओं की जानकारी।'}
+                      ? 'Emergency cardiac & neuro care, safe maternity & NICU, and ENT hearing care.'
+                      : 'हार्ट/ब्रेन आपातकाल, सुरक्षित मातृत्व व NICU और ENT स्वास्थ्य की जानकारी।'}
                   </p>
                 </div>
                 <a
