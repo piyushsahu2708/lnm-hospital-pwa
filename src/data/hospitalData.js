@@ -187,7 +187,7 @@ export const FACILITIES = [
 export const DOCTORS = [
   {
     id: 'doc-1',
-    name: 'Dr. Aman Pratap Singh',
+    name: 'Dr. Rao Aman Pratap Singh',
     qualification: 'MBBS, MD (Medicine)',
     roleEn: 'Director — Internal Medicine & Critical Care',
     roleHi: 'डायरेक्टर — इंटरनल मेडिसिन व क्रिटिकल केयर',
