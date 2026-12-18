@@ -58,6 +58,7 @@ const KEYS = {
 const LOGO_SRC = '/logo300.png';
 const HOSPITAL_IMG_SRC = '/hospitalImage.png';
 const AMBULANCE_IMG_SRC = '/ambulance.webp';
+const HERO_VIDEO_SRC = '/hospital-hero.mp4';
 
 const AMBULANCE_DESK = {
   incharge: 'Ajeet Sahu',
@@ -145,6 +146,8 @@ function DoctorAvatar({ doc }) {
 
 export default function App() {
   const [showIntroBurst, setShowIntroBurst] = useState(true);
+  const [heroVideoReady, setHeroVideoReady] = useState(false);
+  const [heroVideoFailed, setHeroVideoFailed] = useState(false);
   const [lang, setLang] = useState('en');
   // 'portal' | 'reception' | 'doctor' | 'ipd' | 'diagnostics' | 'billing' | 'patient'
   const [activeTab, setActiveTab] = useState('portal');
@@ -908,8 +911,30 @@ export default function App() {
       {/* ==================== 1. PUBLIC PATIENT PWA ==================== */}
       {activeTab === 'portal' && (
         <>
-          <section className="bg-gradient-to-br from-[#0b2b4c] via-[#0f3d68] to-[#0d6e6e] text-white">
-            <div className="max-w-7xl mx-auto px-4 py-10 md:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <section className="relative overflow-hidden bg-gradient-to-br from-[#0b2b4c] via-[#0f3d68] to-[#0d6e6e] text-white">
+            {/* Hero Background Video (after logo burst intro) */}
+            {!showIntroBurst && !heroVideoFailed && (
+              <video
+                src={HERO_VIDEO_SRC}
+                poster={HOSPITAL_IMG_SRC}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                onCanPlay={() => setHeroVideoReady(true)}
+                onError={() => setHeroVideoFailed(true)}
+                className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 pointer-events-none ${
+                  heroVideoReady ? 'opacity-45' : 'opacity-0'
+                }`}
+              />
+            )}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-br from-[#06182b]/85 via-[#0b2b4c]/75 to-[#083e46]/80 pointer-events-none"
+            />
+
+            <div className="relative z-10 max-w-7xl mx-auto px-4 py-10 md:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-6 space-y-4 animate-fade-up">
                 <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-3.5 py-1 text-xs font-semibold text-teal-200">
                   <ShieldCheck className="w-4 h-4 text-teal-300" />
