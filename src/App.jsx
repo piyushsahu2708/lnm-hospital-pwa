@@ -905,9 +905,9 @@ export default function App() {
       {/* ==================== 1. PUBLIC PATIENT PWA ==================== */}
       {activeTab === 'portal' && (
         <>
-          {/* Top Search Bar + Clean Video Banner (No text/buttons over video) */}
+          {/* Top Search Bar + Clean Responsive Video Banner (No text/buttons over video) */}
           <section className="bg-[#071a2d] text-white border-b border-white/10">
-            <div className="max-w-4xl mx-auto px-4 py-4">
+            <div className="max-w-5xl mx-auto px-4 py-3.5 sm:py-4">
               <div className="bg-white rounded-2xl shadow-lg border border-slate-200 p-1.5 flex items-center gap-2">
                 <Search className="w-5 h-5 text-slate-500 ml-3 shrink-0" />
                 <input
@@ -934,30 +934,32 @@ export default function App() {
               </div>
             </div>
 
-            <div className="relative w-full h-56 sm:h-80 lg:h-[420px] bg-slate-950 overflow-hidden">
-              {!showIntroBurst && !heroVideoFailed && (
-                <video
-                  src={HERO_VIDEO_SRC}
-                  poster={HOSPITAL_IMG_SRC}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
-                  onCanPlay={() => setHeroVideoReady(true)}
-                  onError={() => setHeroVideoFailed(true)}
-                  className={`h-full w-full object-cover object-center transition-opacity duration-700 pointer-events-none ${
-                    heroVideoReady ? 'opacity-100' : 'opacity-0'
-                  }`}
-                />
-              )}
-              {(!heroVideoReady || heroVideoFailed) && (
-                <img
-                  src={HOSPITAL_IMG_SRC}
-                  alt="Laxmi Narayan Memorial Hospital Building, Narsinghpur"
-                  className="h-full w-full object-cover object-center pointer-events-none"
-                />
-              )}
+            <div className="max-w-7xl mx-auto px-0 sm:px-4 pb-0 sm:pb-4">
+              <div className="relative w-full h-52 sm:h-72 md:h-[380px] lg:h-[440px] xl:h-[480px] bg-slate-950 overflow-hidden sm:rounded-2xl border-y sm:border border-white/15 shadow-xl">
+                {!showIntroBurst && !heroVideoFailed && (
+                  <video
+                    src={HERO_VIDEO_SRC}
+                    poster={HOSPITAL_IMG_SRC}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    onCanPlay={() => setHeroVideoReady(true)}
+                    onError={() => setHeroVideoFailed(true)}
+                    className={`h-full w-full object-cover object-top sm:object-center transition-opacity duration-700 pointer-events-none ${
+                      heroVideoReady ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  />
+                )}
+                {(!heroVideoReady || heroVideoFailed) && (
+                  <img
+                    src={HOSPITAL_IMG_SRC}
+                    alt="Laxmi Narayan Memorial Hospital Building, Narsinghpur"
+                    className="h-full w-full object-cover object-top sm:object-center pointer-events-none"
+                  />
+                )}
+              </div>
             </div>
           </section>
 
