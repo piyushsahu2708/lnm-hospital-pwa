@@ -905,32 +905,10 @@ export default function App() {
       {/* ==================== 1. PUBLIC PATIENT PWA ==================== */}
       {activeTab === 'portal' && (
         <>
-          {/* Top Search Bar + Video Showcase Banner */}
-          <section className="relative overflow-hidden min-h-[360px] sm:min-h-[430px] flex flex-col justify-between bg-[#071a2d] text-white">
-            {!showIntroBurst && !heroVideoFailed && (
-              <video
-                src={HERO_VIDEO_SRC}
-                poster={HOSPITAL_IMG_SRC}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                onCanPlay={() => setHeroVideoReady(true)}
-                onError={() => setHeroVideoFailed(true)}
-                className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 pointer-events-none ${
-                  heroVideoReady ? 'opacity-100' : 'opacity-0'
-                }`}
-              />
-            )}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-b from-[#06182b]/75 via-[#06182b]/35 to-[#06182b]/85 pointer-events-none"
-            />
-
-            {/* Top Search Bar */}
-            <div className="relative z-10 max-w-4xl w-full mx-auto px-4 pt-5">
-              <div className="bg-white/95 backdrop-blur-md rounded-2xl shadow-xl border border-white/40 p-1.5 flex items-center gap-2">
+          {/* Top Search Bar + Clean Video Banner (No text/buttons over video) */}
+          <section className="bg-[#071a2d] text-white border-b border-white/10">
+            <div className="max-w-4xl mx-auto px-4 py-4">
+              <div className="bg-white rounded-2xl shadow-lg border border-slate-200 p-1.5 flex items-center gap-2">
                 <Search className="w-5 h-5 text-slate-500 ml-3 shrink-0" />
                 <input
                   type="text"
@@ -956,52 +934,77 @@ export default function App() {
               </div>
             </div>
 
-            {/* Bottom Overlay Content over Video */}
-            <div className="relative z-10 max-w-7xl w-full mx-auto px-4 pb-8 pt-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div className="space-y-2 max-w-2xl">
-                <div className="inline-flex items-center gap-2 bg-black/45 border border-white/20 rounded-full px-3 py-1 text-xs font-semibold text-teal-200">
-                  <ShieldCheck className="w-3.5 h-3.5 text-teal-300" />
-                  {t.heroBadge}
-                </div>
-                <h1 className="text-2xl sm:text-4xl font-extrabold leading-tight drop-shadow">
-                  {t.heroTitle}
-                </h1>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  onClick={() => openBooking({ deptLabel: 'General OPD' })}
-                  className="inline-flex items-center gap-2 bg-teal-400 hover:bg-teal-300 text-slate-950 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer whitespace-nowrap"
-                >
-                  <Calendar className="w-4 h-4" />
-                  {t.bookConsult}
-                </button>
-                <a
-                  href="#ambulance"
-                  className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm whitespace-nowrap"
-                >
-                  <Ambulance className="w-4 h-4" />
-                  Ambulance ({AMBULANCE_DESK.phone})
-                </a>
-                <button
-                  onClick={() => setTourModalOpen(true)}
-                  className="inline-flex items-center gap-2 bg-black/50 hover:bg-black/70 border border-white/30 text-white font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer whitespace-nowrap"
-                >
-                  <Eye className="w-4 h-4 text-teal-300" />
-                  {t.virtualTour}
-                </button>
-              </div>
+            <div className="relative w-full h-56 sm:h-80 lg:h-[420px] bg-slate-950 overflow-hidden">
+              {!showIntroBurst && !heroVideoFailed && (
+                <video
+                  src={HERO_VIDEO_SRC}
+                  poster={HOSPITAL_IMG_SRC}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  onCanPlay={() => setHeroVideoReady(true)}
+                  onError={() => setHeroVideoFailed(true)}
+                  className={`h-full w-full object-cover object-center transition-opacity duration-700 pointer-events-none ${
+                    heroVideoReady ? 'opacity-100' : 'opacity-0'
+                  }`}
+                />
+              )}
+              {(!heroVideoReady || heroVideoFailed) && (
+                <img
+                  src={HOSPITAL_IMG_SRC}
+                  alt="Laxmi Narayan Memorial Hospital Building, Narsinghpur"
+                  className="h-full w-full object-cover object-center pointer-events-none"
+                />
+              )}
             </div>
           </section>
 
-          {/* Hero Stats & Hospital Building Card (Below Video) */}
+          {/* Main Hero Text, Buttons, Stats & Building Card (Below Video) */}
           <section className="bg-gradient-to-br from-[#0b2b4c] via-[#0f3d68] to-[#0d6e6e] text-white">
-            <div className="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="max-w-7xl mx-auto px-4 py-10 md:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-6 space-y-4 animate-fade-up">
-                <p className="text-slate-200 text-sm sm:text-base leading-relaxed">
+                <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-3.5 py-1 text-xs font-semibold text-teal-200">
+                  <ShieldCheck className="w-4 h-4 text-teal-300" />
+                  {t.heroBadge}
+                </div>
+
+                <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
+                  {t.heroTitle}
+                </h1>
+
+                <p className="text-slate-200 text-sm sm:text-base max-w-2xl leading-relaxed">
                   {t.heroSub}
                 </p>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+
+                <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                  <button
+                    onClick={() => openBooking({ deptLabel: 'General OPD' })}
+                    className="inline-flex items-center gap-2 bg-teal-400 hover:bg-teal-300 text-slate-950 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer whitespace-nowrap"
+                  >
+                    <Calendar className="w-4 h-4" />
+                    {t.bookConsult}
+                  </button>
+
+                  <a
+                    href="#ambulance"
+                    className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition whitespace-nowrap"
+                  >
+                    <Ambulance className="w-4 h-4" />
+                    Ambulance ({AMBULANCE_DESK.phone})
+                  </a>
+
+                  <button
+                    onClick={() => setTourModalOpen(true)}
+                    className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer whitespace-nowrap"
+                  >
+                    <Eye className="w-4 h-4 text-teal-300" />
+                    {t.virtualTour}
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
                   {HOSPITAL_INFO.stats.map((item) => (
                     <div
                       key={item.labelEn}
@@ -1024,7 +1027,7 @@ export default function App() {
                     <img
                       src={HOSPITAL_IMG_SRC}
                       alt="Laxmi Narayan Memorial Hospital Building, Narsinghpur"
-                      className="w-full h-56 sm:h-72 object-cover animate-photo-in transition-transform duration-700 ease-out group-hover:scale-105"
+                      className="w-full h-56 sm:h-80 object-cover animate-photo-in transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                   </div>
                   <div className="bg-[#081f37]/95 px-4 py-3 flex items-center justify-between gap-2 text-xs">
