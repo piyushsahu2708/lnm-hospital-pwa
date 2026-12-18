@@ -2425,44 +2425,177 @@ export default function App() {
         </section>
       )}
 
-      {/* Footer */}
-      <footer id="contact" className="bg-[#0b2b4c] text-slate-200 py-10 print:hidden">
-        <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
-          <div>
-            <div className="flex items-center gap-2.5">
-              <div className="bg-white rounded-lg px-2 py-1">
+      {/* Footer — Reference Style with Social Links */}
+      <footer id="contact" className="print:hidden">
+        {/* Upper Brand Band */}
+        <div className="bg-[#0066b2] text-white py-10">
+          <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-12 gap-8">
+            <div className="md:col-span-4 space-y-3">
+              <div className="bg-white rounded-xl px-3 py-2 inline-flex items-center gap-2">
                 <img
                   src={LOGO_SRC}
                   alt="LNM Hospital Logo"
-                  className="h-7 w-auto object-contain"
+                  className="h-8 w-auto object-contain"
                 />
+                <span className="font-extrabold text-[#0b2b4c] text-sm">
+                  {HOSPITAL_INFO.nameEn}
+                </span>
               </div>
-              <div className="font-bold text-white text-lg">{HOSPITAL_INFO.fullNameEn}</div>
+              <p className="text-xs text-sky-100 leading-relaxed">
+                {HOSPITAL_INFO.fullNameEn} • {HOSPITAL_INFO.addressEn}
+              </p>
+              <div className="text-xs space-y-1 text-white/95">
+                <div>Emergency 24/7: {HOSPITAL_INFO.phone}</div>
+                <div>
+                  Ambulance ({AMBULANCE_DESK.incharge}): {AMBULANCE_DESK.phone}
+                </div>
+                <div>Email: {HOSPITAL_INFO.email}</div>
+              </div>
             </div>
-            <p className="text-xs text-teal-200 mt-1.5">{HOSPITAL_INFO.promoterEn}</p>
-            <p className="mt-3 flex items-start gap-2 text-xs text-slate-300">
-              <MapPin className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
-              <span>{HOSPITAL_INFO.addressEn}</span>
-            </p>
-          </div>
 
-          <div className="space-y-1.5 text-xs">
-            <div className="font-bold text-white text-sm mb-2">Contact & Ambulance</div>
-            <div>Emergency 24/7: {HOSPITAL_INFO.phone}</div>
-            <div>
-              Ambulance ({AMBULANCE_DESK.incharge}): {AMBULANCE_DESK.phone}
+            <div className="md:col-span-4 space-y-4">
+              <div>
+                <div className="text-sm font-bold">Subscribe to LNM Health Updates</div>
+                <p className="text-xs text-sky-100 mt-1">
+                  OPD camps, maternity tips & emergency alerts via WhatsApp/Email.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => openBooking({ deptLabel: 'Health Camp / Updates' })}
+                  className="mt-3 bg-white text-[#0066b2] hover:bg-sky-50 font-bold text-xs px-4 py-2.5 rounded cursor-pointer"
+                >
+                  Book OPD / Stay Updated
+                </button>
+              </div>
+
+              <div className="border-t border-white/25 pt-4">
+                <div className="text-sm font-bold mb-3">Follow LNM Hospital</div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href="https://www.facebook.com/lnmhospital"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Facebook"
+                    className="w-9 h-9 rounded-full bg-white text-[#0066b2] hover:scale-105 transition flex items-center justify-center font-extrabold text-sm"
+                  >
+                    f
+                  </a>
+                  <a
+                    href="https://www.instagram.com/lnmhospital"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Instagram"
+                    className="w-9 h-9 rounded-lg border-2 border-white text-white hover:bg-white hover:text-[#0066b2] transition flex items-center justify-center text-xs font-bold"
+                  >
+                    IG
+                  </a>
+                  <a
+                    href="https://www.youtube.com/@lnmhospital"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="YouTube"
+                    className="w-9 h-9 rounded-lg bg-white text-[#0066b2] hover:scale-105 transition flex items-center justify-center text-xs font-extrabold"
+                  >
+                    ▶
+                  </a>
+                  <a
+                    href="https://x.com/lnmhospital"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="X"
+                    className="w-9 h-9 rounded-lg border border-white/60 text-white hover:bg-white hover:text-[#0066b2] transition flex items-center justify-center text-sm font-bold"
+                  >
+                    𝕏
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/company/lnmhospital"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="LinkedIn"
+                    className="w-9 h-9 rounded-lg text-white hover:bg-white/15 transition flex items-center justify-center text-base font-extrabold"
+                  >
+                    in
+                  </a>
+                  <a
+                    href={`https://wa.me/${AMBULANCE_DESK.whatsapp}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="WhatsApp"
+                    className="px-3 h-9 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition inline-flex items-center gap-1.5 text-xs font-bold"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    WhatsApp
+                  </a>
+                </div>
+              </div>
             </div>
-            <div>Email: {HOSPITAL_INFO.email}</div>
-            <div>Helpdesk: {HOSPITAL_INFO.helpdeskEmail}</div>
-          </div>
 
-          <div className="text-xs flex flex-col justify-between">
-            <p className="text-slate-300">
-              Ayushman Bharat & major health insurances accepted for cashless treatment.
-            </p>
-            <p className="text-slate-400 mt-4">
+            <div className="md:col-span-4 space-y-3 text-xs">
+              <div className="text-sm font-bold">Hospital Services & Portals</div>
+              <div className="flex flex-wrap gap-x-4 gap-y-2 text-sky-100">
+                <button
+                  type="button"
+                  onClick={() => handleTabChange('portal')}
+                  className="hover:underline cursor-pointer"
+                >
+                  Patient PWA
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleTabChange('patient')}
+                  className="hover:underline cursor-pointer"
+                >
+                  My Portal (OTP)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleTabChange('ipd')}
+                  className="hover:underline cursor-pointer"
+                >
+                  IPD Beds
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleTabChange('diagnostics')}
+                  className="hover:underline cursor-pointer"
+                >
+                  Lab & PACS
+                </button>
+                <a href="#videos" className="hover:underline">
+                  Video Gallery
+                </a>
+                <a href="#location-map" className="hover:underline">
+                  Location Map
+                </a>
+              </div>
+              <p className="text-sky-100/90 pt-2">
+                Ayushman Bharat & major health insurances accepted for cashless treatment.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Lower Policies & Copyright Strip */}
+        <div className="bg-[#0b2b4c] text-slate-200 py-6 border-t border-white/10">
+          <div className="max-w-7xl mx-auto px-4 space-y-3 text-xs">
+            <div className="font-bold text-white">Site Information & Policies</div>
+            <div className="flex flex-wrap gap-x-5 gap-y-2 text-sky-200">
+              <a href={`mailto:${HOSPITAL_INFO.helpdeskEmail}`} className="hover:underline">
+                Send Feedback
+              </a>
+              <a href="#departments" className="hover:underline">
+                Departments
+              </a>
+              <a href="#packages" className="hover:underline">
+                Maternity Packages
+              </a>
+              <a href="#contact" className="hover:underline">
+                Privacy & Cashless Policy
+              </a>
+            </div>
+            <div className="text-slate-400 pt-1">
               © 2026 {HOSPITAL_INFO.nameEn}. NABH Accredited.
-            </p>
+            </div>
           </div>
         </div>
       </footer>
