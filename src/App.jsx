@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import StethoscopeBurstTransition from './components/StethoscopeBurstTransition';
 import {
   Phone,
@@ -30,6 +30,8 @@ import {
   Navigation,
   PlayCircle,
   ExternalLink,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 import {
   HOSPITAL_INFO,
@@ -148,6 +150,8 @@ export default function App() {
   const [showIntroBurst, setShowIntroBurst] = useState(true);
   const [heroVideoReady, setHeroVideoReady] = useState(false);
   const [heroVideoFailed, setHeroVideoFailed] = useState(false);
+  const [heroMuted, setHeroMuted] = useState(true);
+  const heroVideoRef = useRef(null);
   const [lang, setLang] = useState('en');
   // 'portal' | 'reception' | 'doctor' | 'ipd' | 'diagnostics' | 'billing' | 'patient'
   const [activeTab, setActiveTab] = useState('portal');
@@ -352,6 +356,36 @@ export default function App() {
       window.removeEventListener('appinstalled', handleAppInstalled);
     };
   }, []);
+
+  const handleToggleHeroAudio = async () => {
+    const el = heroVideoRef.current;
+    const nextMuted = !heroMuted;
+    setHeroMuted(nextMuted);
+    if (!el) return;
+    el.muted = nextMuted;
+    if (!nextMuted) {
+      try {
+        await el.play();
+      } catch {
+        // ignore if browser blocks
+      }
+    }
+  };
+
+  const handleIntroComplete = async () => {
+    setShowIntroBurst(false);
+    const el = heroVideoRef.current;
+    if (!el) return;
+    try {
+      el.muted = false;
+      await el.play();
+      setHeroMuted(false);
+    } catch {
+      el.muted = true;
+      setHeroMuted(true);
+      el.play().catch(() => {});
+    }
+  };
 
   const handleInstallClick = async () => {
     if (deferredPrompt) {
@@ -729,7 +763,7 @@ export default function App() {
     <div className="min-h-screen bg-slate-50 text-slate-900 pb-20 md:pb-10 print:bg-white print:pb-0">
       <StethoscopeBurstTransition
         active={showIntroBurst}
-        onComplete={() => setShowIntroBurst(false)}
+        onComplete={handleIntroComplete}
       />
 
       {/* Sticky Header & HMS Navigation */}
@@ -938,10 +972,11 @@ export default function App() {
               <div className="relative w-full h-52 sm:h-72 md:h-[380px] lg:h-[440px] xl:h-[480px] bg-slate-950 overflow-hidden sm:rounded-2xl border-y sm:border border-white/15 shadow-xl">
                 {!showIntroBurst && !heroVideoFailed && (
                   <video
+                    ref={heroVideoRef}
                     src={HERO_VIDEO_SRC}
                     poster={HOSPITAL_IMG_SRC}
                     autoPlay
-                    muted
+                    muted={heroMuted}
                     loop
                     playsInline
                     preload="metadata"
@@ -958,6 +993,27 @@ export default function App() {
                     alt="Laxmi Narayan Memorial Hospital Building, Narsinghpur"
                     className="h-full w-full object-cover object-top sm:object-center pointer-events-none"
                   />
+                )}
+
+                {!showIntroBurst && !heroVideoFailed && (
+                  <button
+                    type="button"
+                    onClick={handleToggleHeroAudio}
+                    aria-label={heroMuted ? 'Unmute video' : 'Mute video'}
+                    className="absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 bg-slate-950/80 hover:bg-slate-950 text-white text-xs font-bold px-3 py-1.5 rounded-full border border-white/25 backdrop-blur-xs cursor-pointer"
+                  >
+                    {heroMuted ? (
+                      <>
+                        <VolumeX className="w-4 h-4 text-amber-300" />
+                        <span>Tap for Sound</span>
+                      </>
+                    ) : (
+                      <>
+                        <Volume2 className="w-4 h-4 text-teal-300" />
+                        <span>Sound On</span>
+                      </>
+                    )}
+                  </button>
                 )}
               </div>
             </div>
@@ -2518,16 +2574,16 @@ export default function App() {
                   >
                     in
                   </a>
-               <a
-             href={`https://wa.me/${HOSPITAL_INFO.whatsappNumber}`}
-             target="_blank"
-            rel="noreferrer"
-             aria-label="WhatsApp"
-                className="px-3 h-9 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition inline-flex items-center gap-1.5 text-xs font-bold"
-              >
-              <MessageCircle className="w-4 h-4" />
-              WhatsApp
-             </a>
+                  <a
+                    href={`https://wa.me/${HOSPITAL_INFO.whatsappNumber}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="WhatsApp"
+                    className="px-3 h-9 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition inline-flex items-center gap-1.5 text-xs font-bold"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    WhatsApp
+                  </a>
                 </div>
               </div>
             </div>
