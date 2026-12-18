@@ -2518,16 +2518,16 @@ export default function App() {
                   >
                     in
                   </a>
-                  <a
-                    href={`https://wa.me/${AMBULANCE_DESK.whatsapp}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="WhatsApp"
-                    className="px-3 h-9 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition inline-flex items-center gap-1.5 text-xs font-bold"
-                  >
-                    <MessageCircle className="w-4 h-4" />
-                    WhatsApp
-                  </a>
+               <a
+             href={`https://wa.me/${HOSPITAL_INFO.whatsappNumber}`}
+             target="_blank"
+            rel="noreferrer"
+             aria-label="WhatsApp"
+                className="px-3 h-9 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition inline-flex items-center gap-1.5 text-xs font-bold"
+              >
+              <MessageCircle className="w-4 h-4" />
+              WhatsApp
+             </a>
                 </div>
               </div>
             </div>
