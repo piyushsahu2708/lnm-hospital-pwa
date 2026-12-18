@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Stethoscope } from 'lucide-react';
 
+const LOGO_SRC = '/logo300.png';
+
 export function StethoscopeBurstTransition({ active, onComplete }) {
   const [phase, setPhase] = useState('idle'); // 'idle' | 'ready' | 'blast'
+  const [logoFailed, setLogoFailed] = useState(false);
 
   useEffect(() => {
     if (!active) {
@@ -38,12 +41,12 @@ export function StethoscopeBurstTransition({ active, onComplete }) {
   return (
     <>
       <style>{`
-        @keyframes lnmStethIdleFloat {
+        @keyframes lnmLogoIdleFloat {
           0%, 100% {
             transform: scale(1) rotate(0deg);
           }
           50% {
-            transform: scale(1.08) rotate(-8deg);
+            transform: scale(1.08) rotate(-6deg);
           }
         }
 
@@ -58,7 +61,7 @@ export function StethoscopeBurstTransition({ active, onComplete }) {
           }
         }
 
-        @keyframes lnmStethSpinBlast {
+        @keyframes lnmLogoSpinBlast {
           0% {
             transform: scale(1) rotate(0deg);
             opacity: 1;
@@ -104,16 +107,16 @@ export function StethoscopeBurstTransition({ active, onComplete }) {
           }
         }
 
-        .lnm-steth-ready {
-          animation: lnmStethIdleFloat 2s ease-in-out infinite;
+        .lnm-logo-ready {
+          animation: lnmLogoIdleFloat 2s ease-in-out infinite;
         }
 
         .lnm-idle-ring {
           animation: lnmIdlePulseRing 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
         }
 
-        .lnm-steth-spin-blast {
-          animation: lnmStethSpinBlast 1.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        .lnm-logo-spin-blast {
+          animation: lnmLogoSpinBlast 1.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
         .lnm-wave-ring-1 {
@@ -143,7 +146,7 @@ export function StethoscopeBurstTransition({ active, onComplete }) {
             handleTapTrigger();
           }
         }}
-        aria-label="Tap stethoscope to enter LNM Hospital"
+        aria-label="Tap LNM Hospital logo to enter"
         className={`fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[#06182b]/95 backdrop-blur-md select-none ${
           phase === 'ready' ? 'cursor-pointer' : 'pointer-events-none lnm-backdrop-blast'
         }`}
@@ -162,13 +165,22 @@ export function StethoscopeBurstTransition({ active, onComplete }) {
           <span className="lnm-idle-ring absolute h-28 w-28 rounded-full border border-teal-400/50 pointer-events-none" />
         )}
 
-        {/* Center Interactive Stethoscope */}
+        {/* Center Interactive Hospital Logo */}
         <div
-          className={`relative flex h-28 w-28 items-center justify-center rounded-3xl border border-teal-400/50 bg-teal-500/15 text-teal-300 shadow-[0_0_50px_rgba(45,212,191,0.38)] transition-transform active:scale-95 ${
-            phase === 'ready' ? 'lnm-steth-ready' : 'lnm-steth-spin-blast'
+          className={`relative flex h-28 w-28 items-center justify-center rounded-3xl border border-teal-300/60 bg-white p-3 text-teal-700 shadow-[0_0_50px_rgba(45,212,191,0.45)] transition-transform active:scale-95 ${
+            phase === 'ready' ? 'lnm-logo-ready' : 'lnm-logo-spin-blast'
           }`}
         >
-          <Stethoscope className="h-14 w-14" />
+          {!logoFailed ? (
+            <img
+              src={LOGO_SRC}
+              alt="LNM Hospital Logo"
+              onError={() => setLogoFailed(true)}
+              className="h-full w-full object-contain"
+            />
+          ) : (
+            <Stethoscope className="h-14 w-14" />
+          )}
         </div>
 
         {/* Prompt Text (fades out on tap) */}
@@ -178,7 +190,7 @@ export function StethoscopeBurstTransition({ active, onComplete }) {
           }`}
         >
           <p className="text-sm font-semibold tracking-wide text-teal-300">
-            Tap Stethoscope to Enter
+            Tap Logo to Enter
           </p>
           <p className="mt-1 text-xs text-slate-300">
             LNM Hospital workspace mein jaane ke liye tap karein
